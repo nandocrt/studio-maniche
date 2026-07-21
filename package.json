@@ -1,0 +1,12 @@
+{
+  "name": "studio-maniche",
+  "version": "1.0.0",
+  "description": "Site institucional Studio Maniche — experiência premium em barbearia (Itajaí/SC).",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
