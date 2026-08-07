@@ -340,16 +340,24 @@ section { position: relative; }
   z-index: 0;
 }
 .hero__media .ph { width: 100%; height: 100%; }
-/* No hero/CTA a mídia é de fundo — o rótulo do placeholder fica discreto no rodapé */
-.hero__media .ph__inner,
-.cta-band__media .ph__inner {
+/* Imagens reais preenchendo os contêineres de mídia */
+.ph > img {
   position: absolute;
-  bottom: 14px;
-  right: 18px;
-  opacity: 0.28;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.hero__media .ph__mono,
-.cta-band__media .ph__mono { display: none; }
+.ph:has(> img)::after { display: none; }
+.hero__media > img,
+.cta-band__media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
 .hero__media::after {
   content: "";
   position: absolute;
@@ -573,9 +581,8 @@ p { margin: 0; }
   white-space: nowrap;
 }
 .service-card__price .price-note {
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
   color: var(--muted);
   display: block;
   text-align: right;
@@ -994,13 +1001,7 @@ p { margin: 0; }
   <!-- ================= HERO ================= -->
   <section class="hero" id="home">
     <div class="hero__media">
-      <!-- SUBSTITUIR: vídeo/imagem fullscreen do Studio e atendimentos -->
-      <div class="ph">
-        <div class="ph__inner">
-          <div class="ph__mono">SM</div>
-          <div class="ph__label">Vídeo / Imagem — Studio &amp; Atendimento</div>
-        </div>
-      </div>
+      <img src="hero.jpg" alt="Studio Maniche — atendimento premium por Sam Maniche" />
     </div>
 
     <div class="hero__content wrap">
@@ -1029,10 +1030,9 @@ p { margin: 0; }
     <div class="wrap split">
       <div class="split__media reveal">
         <div class="about-media-grid">
-          <!-- SUBSTITUIR: fotos profissionais do ambiente -->
-          <div class="ph"><div class="ph__inner"><div class="ph__label">Ambiente — vertical</div></div></div>
-          <div class="ph"><div class="ph__inner"><div class="ph__label">Detalhe do espaço</div></div></div>
-          <div class="ph"><div class="ph__inner"><div class="ph__label">Cadeira / estação</div></div></div>
+          <div class="ph"><img src="studio-chair.jpg" alt="Cadeira de barbeiro do Studio Maniche" /></div>
+          <div class="ph"><img src="detail-pole.jpg" alt="Detalhe — poste de barbearia" /></div>
+          <div class="ph"><img src="studio-desk.jpg" alt="Ambiente reservado do Studio Maniche" /></div>
         </div>
       </div>
       <div class="stack reveal d1">
@@ -1061,12 +1061,7 @@ p { margin: 0; }
     <div class="wrap split reverse">
       <div class="split__media tall reveal">
         <!-- SUBSTITUIR: foto do Sam Maniche trabalhando -->
-        <div class="ph" style="height:100%">
-          <div class="ph__inner">
-            <div class="ph__mono">SM</div>
-            <div class="ph__label">Retrato — Sam Maniche</div>
-          </div>
-        </div>
+        <div class="ph" style="height:100%"><img src="sam.jpg" alt="Sam Maniche — barbeiro" /></div>
       </div>
       <div class="stack reveal d1">
         <span class="eyebrow light">Sam Maniche</span>
@@ -1221,7 +1216,7 @@ p { margin: 0; }
       </div>
 
       <p class="price-disclaimer reveal">
-        * Valores de exemplo — atualize com sua tabela oficial. O agendamento e a confirmação de valores são feitos pelo link.
+        Agendamento e reserva de horário pelo nosso sistema online. Consulte também os demais serviços disponíveis no ato do agendamento.
       </p>
     </div>
   </section>
@@ -1240,21 +1235,15 @@ p { margin: 0; }
       </div>
 
       <div class="gallery">
-        <div class="g-item tall reveal"><div class="ph"><div class="ph__inner"><div class="ph__label">Corte — destaque</div></div></div></div>
-        <div class="g-item reveal d1"><div class="ph"><div class="ph__inner"><div class="ph__label">Detalhe</div></div></div></div>
-        <div class="g-item wide reveal d2">
-          <div class="ph"><div class="ph__inner"><div class="ph__label">Vídeo curto — atendimento</div></div></div>
-          <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
-        </div>
-        <div class="g-item reveal"><div class="ph"><div class="ph__inner"><div class="ph__label">Studio</div></div></div></div>
-        <div class="g-item reveal d1"><div class="ph"><div class="ph__inner"><div class="ph__label">Barba</div></div></div></div>
-        <div class="g-item tall reveal d2"><div class="ph"><div class="ph__inner"><div class="ph__label">Sam trabalhando</div></div></div></div>
-        <div class="g-item wide reveal d1">
-          <div class="ph"><div class="ph__inner"><div class="ph__label">Vídeo curto — detalhes</div></div></div>
-          <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
-        </div>
-        <div class="g-item reveal d2"><div class="ph"><div class="ph__inner"><div class="ph__label">Ambiente</div></div></div></div>
-        <div class="g-item reveal d3"><div class="ph"><div class="ph__inner"><div class="ph__label">Corte finalizado</div></div></div></div>
+        <div class="g-item tall reveal"><div class="ph"><img src="corte-neck.jpg" alt="Acabamento na barba e nuca — Studio Maniche" /></div></div>
+        <div class="g-item reveal d1"><div class="ph"><img src="sam-jacket.jpg" alt="Sam Maniche" /></div></div>
+        <div class="g-item wide reveal d2"><div class="ph"><img src="corte-comb.jpg" alt="Atendimento e finalização do corte" /></div></div>
+        <div class="g-item reveal"><div class="ph"><img src="studio-chair.jpg" alt="Ambiente do Studio Maniche" /></div></div>
+        <div class="g-item reveal d1"><div class="ph"><img src="sam-bw.jpg" alt="Retrato de Sam Maniche" /></div></div>
+        <div class="g-item tall reveal d2"><div class="ph"><img src="corte-clippers.jpg" alt="Sam Maniche trabalhando no corte" /></div></div>
+        <div class="g-item wide reveal d1"><div class="ph"><img src="studio-desk.jpg" alt="Detalhes do atendimento no Studio" /></div></div>
+        <div class="g-item reveal d2"><div class="ph"><img src="sam-sun.jpg" alt="Estilo Studio Maniche" /></div></div>
+        <div class="g-item reveal d3"><div class="ph"><img src="detail-tattoo.jpg" alt="Detalhe — assinatura do barbeiro" /></div></div>
       </div>
     </div>
   </section>
@@ -1366,8 +1355,7 @@ p { margin: 0; }
   <!-- ================= CTA BAND ================= -->
   <section class="cta-band">
     <div class="cta-band__media">
-      <!-- SUBSTITUIR: imagem marcante do Studio -->
-      <div class="ph"><div class="ph__inner"><div class="ph__label">Imagem — chamada final</div></div></div>
+      <img src="sam-chair.jpg" alt="Sam Maniche — Studio Maniche" />
     </div>
     <div class="cta-band__content wrap">
       <span class="eyebrow light center reveal">Sua próxima experiência começa aqui</span>
@@ -1445,16 +1433,15 @@ const CONFIG = {
   whatsapp: "5547000000000",                          // TROCAR: DDI+DDD+número (só dígitos)
   whatsappMsg: "Olá! Gostaria de agendar um horário no Studio Maniche.",
 
-  // Serviços — troque "price" pelos valores oficiais.
+  // Serviços — valores oficiais do sistema de agendamento.
   servicos: [
-    { nome: "Corte de Cabelo",     price: "R$ 70",  note: "a partir de", desc: "Corte personalizado, pensado para o seu rosto e estilo." },
-    { nome: "Combo Diamante",      price: "R$ 130", note: "a partir de", desc: "A experiência completa: corte, barba e acabamentos premium." },
-    { nome: "Barba",               price: "R$ 50",  note: "a partir de", desc: "Modelagem, navalha e toalha quente para um acabamento perfeito." },
-    { nome: "Barba Terapia",       price: "R$ 70",  note: "a partir de", desc: "Ritual de cuidado com a barba, relaxante e revigorante." },
-    { nome: "Sobrancelha",         price: "R$ 25",  note: "a partir de", desc: "Design masculino discreto que valoriza o olhar." },
-    { nome: "Pigmentação",         price: "R$ 60",  note: "a partir de", desc: "Correção de falhas e definição para um visual impecável." },
-    { nome: "Hidratação Capilar",  price: "R$ 45",  note: "a partir de", desc: "Nutrição profunda que devolve brilho e maciez aos fios." },
-    { nome: "Hidratação Facial",   price: "R$ 55",  note: "a partir de", desc: "Cuidado com a pele para uma sensação renovada de bem-estar." },
+    { nome: "Combo Maniche VIP",   price: "R$ 120", note: "1h",    img: "corte-comb.jpg",     desc: "A experiência mais completa do Studio Maniche: corte, barba e acabamentos premium." },
+    { nome: "Cabelo + Barba VIP",  price: "R$ 100", note: "1h",    img: "corte-neck.jpg",     desc: "Um dos serviços mais procurados do Studio. O equilíbrio perfeito entre corte e barba." },
+    { nome: "Corte Maniche VIP",   price: "R$ 50",  note: "40min", img: "corte-clippers.jpg", desc: "Atendimento exclusivo realizado por Sam Maniche, do estudo do visual ao acabamento." },
+    { nome: "Barba Terapia",       price: "R$ 50",  note: "30min", img: "sam-apply.jpg",      desc: "Barba, massagem facial, toalha quente e hidratação. Um ritual de cuidado e relaxamento." },
+    { nome: "Barba",               price: "R$ 40",  note: "15min", img: "sam-side.jpg",       desc: "Barba tradicional com modelagem, alinhamento e acabamento impecável." },
+    { nome: "Cavanhaque",          price: "R$ 20",  note: "10min", img: "sam-smile.jpg",      desc: "Modelagem, alinhamento e contorno com acabamento preciso." },
+    { nome: "Bigode",              price: "R$ 10",  note: "5min",  img: "detail-pole.jpg",    desc: "Modelagem, alinhamento e acabamento personalizado." },
   ],
 };
 
@@ -1478,7 +1465,7 @@ const CONFIG = {
       return `
       <article class="service-card reveal ${delay}">
         <div class="service-card__media">
-          <div class="ph"><div class="ph__inner"><div class="ph__label">Foto — ${s.nome}</div></div></div>
+          <div class="ph"><img src="${s.img}" alt="${s.nome} — Studio Maniche" loading="lazy"></div>
         </div>
         <div class="service-card__body">
           <div class="service-card__top">
